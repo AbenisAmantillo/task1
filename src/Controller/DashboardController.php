@@ -11,6 +11,6 @@ final class DashboardController extends AbstractController
     #[Route('/dashboard', name: 'app_dashboard')]
     public function index(): Response
     {
-        return new Response('<h1>Welcome to the Dashboard!</h1>');
+        return new Response("Welcome to the dashboard! (Protected Area)");
     }
 }
