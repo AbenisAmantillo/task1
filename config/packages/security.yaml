@@ -1,39 +1,31 @@
 security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+            algorithm: auto
     providers:
         in_memory:
             memory:
                 users:
+                    admin:
+                        password: '$2y$13$1LCySsclKu7ICbELov/koOqF39k1klFmtxwDvNGN4xqxX1ZAGYcVm' 
+                        roles: ['ROLE_ADMIN']
                     user:
-                        password: '$2y$13$QZJxQXPiPr3a89rbBeyNU.Sht3NFXH7aUn7DdD9c9x5wIrGue7U2S' # password = "password"
+                        password: '$2y$13$Dy9PY1qZG4c4A/TeKQoKduRxySW9zG/lEma2FjbEv3m7CRzKGUPZW' 
                         roles: ['ROLE_USER']
-
-
     firewalls:
         main:
             lazy: true
+            http_basic: ~
             provider: in_memory
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Easy way to control access for large sections of your site
-    # Note: Only the *first* access control that matches will be used
     access_control:
-        - { path: ^/dashboard, roles: ROLE_USER }
-        # - { path: ^/profile, roles: ROLE_USER }
-
+        #- { path: ^/dashboard, roles: ROLE_USER } # Only user can access /dashboard
+        - { path: ^/dashboard, roles: ROLE_ADMIN } # Only admin can access /dashboard
+        
 when@test:
     security:
         password_hashers:
-            # By default, password hashers are resource intensive and take time. This is
-            # important to generate secure password hashes. In tests however, secure hashes
-            # are not important, waste resources and increase test times. The following
-            # reduces the work factor to the lowest possible values.
             Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
                 algorithm: auto
-                cost: 4 # Lowest possible value for bcrypt
-                time_cost: 3 # Lowest possible value for argon
-                memory_cost: 10 # Lowest possible value for argon
+                cost: 4 
+                time_cost: 3 
+                memory_cost: 10 
